@@ -1,17 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { Header } from './Component/header/header';
 import { Navbar } from './Component/navbar/navbar';
-import { Profile } from './Component/profile/profile';
-import { Friends } from './Component/friends/friends';
-import { Notification } from './Component/notification/notification';
 import { Footer } from './Component/footer/footer';
-import { ConferenceList } from './Component/conference-list/conference-list';
-
-
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Navbar, Profile, Friends, Notification, ConferenceList, Footer],
+  imports: [RouterOutlet, Header, Navbar, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
