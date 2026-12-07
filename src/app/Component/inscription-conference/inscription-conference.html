@@ -1,0 +1,21 @@
+La conference sélectionnée est : {{ params() }}
+<form [formGroup]="inscriptionForm" (ngSubmit)="showForm()">
+  <label for="name">Name:</label>
+  <input type="text" id="name" formControlName="name" />
+  @if(name?.touched && name?.invalid && (name?.errors?.['required'])) {
+    <span style="color: red;">Name is required </span>}
+  @else if (name?.touched && name?.errors?.['minlength']) {
+    <span style="color: red;">Name must be at least 3 characters long</span>
+  }
+  
+  <br />
+  <label for="email">Email:</label>
+  <input type="email" id="email" formControlName="email" />
+  @if(email?.touched && email?.invalid && (email?.errors?.['required'])) {
+    <span style="color: red;">Email is required </span>}
+  @else if (email?.touched && email?.errors?.['email']) {
+    <span style="color: red;">Email must be a valid email address</span>
+  }
+  <br />
+  <button>Confirm</button>
+</form>

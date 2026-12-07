@@ -1,0 +1,80 @@
+<section class="form-card">
+  <h2>Ajouter une conférence</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="title">Titre</label>
+    <input id="title" type="text" formControlName="title" />
+    @if (title.touched && title.hasError('required')) {
+      <small class="error">Le titre est obligatoire.</small>
+    }
+    @if (title.touched && title.hasError('minlength')) {
+      <small class="error">Minimum 3 caractères.</small>
+    }
+
+    <label for="description">Description</label>
+    <textarea id="description" rows="3" formControlName="description"></textarea>
+    @if (description.touched && description.hasError('required')) {
+      <small class="error">La description est obligatoire.</small>
+    }
+    @if (description.touched && description.hasError('minlength')) {
+      <small class="error">Minimum 10 caractères.</small>
+    }
+
+    <label for="category">Catégorie</label>
+    <select id="category" formControlName="category">
+      <option value="">-- Choisir --</option>
+      @for (c of categories; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+    @if (category.touched && category.hasError('required')) {
+      <small class="error">Choisissez une catégorie.</small>
+    }
+
+    <label for="place">Lieu</label>
+    <input id="place" type="text" formControlName="place" />
+    @if (place.touched && place.hasError('required')) {
+      <small class="error">Le lieu est obligatoire.</small>
+    }
+
+    <label for="date">Date</label>
+    <input id="date" type="date" formControlName="date" />
+    @if (date.touched && date.hasError('required')) {
+      <small class="error">La date est obligatoire.</small>
+    }
+    @if (date.touched && date.hasError('pastDate')) {
+      <small class="error">La date ne peut pas être dans le passé.</small>
+    }
+
+    <label for="max">Participants maximum</label>
+    <input id="max" type="number" formControlName="maxParticipants" />
+    @if (maxParticipants.touched && maxParticipants.hasError('required')) {
+      <small class="error">Le maximum est obligatoire.</small>
+    }
+    @if (maxParticipants.touched && maxParticipants.hasError('min')) {
+      <small class="error">Au moins 1 participant.</small>
+    }
+    @if (maxParticipants.touched && maxParticipants.hasError('max')) {
+      <small class="error">1000 participants maximum.</small>
+    }
+
+    <label for="nb">Participants déjà inscrits</label>
+    <input id="nb" type="number" formControlName="nbParticipants" />
+    @if (nbParticipants.touched && nbParticipants.hasError('required')) {
+      <small class="error">Ce champ est obligatoire.</small>
+    }
+    @if (nbParticipants.touched && nbParticipants.hasError('min')) {
+      <small class="error">Ne peut pas être négatif.</small>
+    }
+
+    @if (form.hasError('participantsExceed') && nbParticipants.touched) {
+      <small class="error">Les inscrits ne peuvent pas dépasser le maximum.</small>
+    }
+
+    <button type="submit">Ajouter la conférence</button>
+  </form>
+
+  @if (successMessage) {
+    <p class="success">{{ successMessage }}</p>
+  }
+</section>

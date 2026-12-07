@@ -7,7 +7,7 @@
   border-radius: 14px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   padding: 24px;
-  margin-bottom: 20px;
+  margin-top: 24px;
 }
 
 .icon {
@@ -56,15 +56,15 @@
   padding: 10px 20px;
   border: none;
   border-radius: 8px;
-  background: #1a3a63;
-  color: #fff;
   font-weight: 600;
   font-size: 0.95rem;
   font-family: inherit;
   cursor: pointer;
 }
 
-.btn:disabled {
-  background: #9ca3af;
-  cursor: not-allowed;
+.btn-blue {
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
 }

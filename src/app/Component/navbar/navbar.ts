@@ -12,10 +12,12 @@ export class Navbar {
   private confservice = inject(Confservice);
 
   links = [
-    { name: 'Conferences', path: '/confs' },
-    { name: 'Friends', path: '/friends' },
+    { name: 'Accueil', path: '/accueil' },
+    { name: 'Profil', path: '/profile' },
+    { name: 'Conférences', path: '/confs' },
+    { name: 'Amis', path: '/friends' },
     { name: 'Notifications', path: '/notifications' },
-    { name: 'Profile', path: '/profile' },
+    { name: 'Ajouter', path: '/add' },
   ];
 
   get length() {

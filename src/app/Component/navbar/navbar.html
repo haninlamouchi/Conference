@@ -2,7 +2,7 @@
   @for (item of links; track item.path) {
     <a [routerLink]="item.path">
       {{ item.name }}
-      @if (item.name === 'Conferences') {
+      @if (item.name === 'Conférences') {
         <span class="badge">{{ length }}</span>
       }
     </a>

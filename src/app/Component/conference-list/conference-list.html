@@ -21,7 +21,7 @@
       @for (conf of filteredConferences; track conf.id) {
         <article
           class="conf-card"
-          [class.selected]="conf === selectedConference"
+          [class.selected]="selectedConference?.id === conf.id"
           (click)="select(conf)"
         >
           <h3>{{ conf.title | uppercase }}</h3>
@@ -47,10 +47,12 @@
       }
     </div>
 
-    <!-- composant imbriqué : le parent envoie la conférence choisie à l'enfant -->
-    <app-confdetails
-      [conference]="selectedConference"
-      (closed)="closeDetails()"
-    />
+    <!-- composant imbriqué : détail de la conférence sélectionnée -->
+    @if (selectedConference) {
+      <app-confdetails [conference]="selectedConference" />
+    }
   }
+
+  <!-- emplacement de la child route (Figure 3) -->
+  <router-outlet />
 </section>
